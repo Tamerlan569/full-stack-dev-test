@@ -66,6 +66,7 @@ export type UserCreate = {
     email: string;
     is_active?: boolean;
     is_superuser?: boolean;
+    role?: "admin" | "manager" | "member";
     full_name?: (string | null);
     password: string;
 };
@@ -74,6 +75,7 @@ export type UserPublic = {
     email: string;
     is_active?: boolean;
     is_superuser?: boolean;
+    role?: "admin" | "manager" | "member";
     full_name?: (string | null);
     id: string;
     created_at?: (string | null);
@@ -88,6 +90,12 @@ export type UserRegister = {
 export type UsersPublic = {
     data: Array<UserPublic>;
     count: number;
+};
+
+export type MetricsPublic = {
+    user_count: number;
+    active_user_count: number;
+    item_count: number;
 };
 
 export type UserUpdate = {

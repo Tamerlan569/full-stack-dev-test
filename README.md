@@ -51,7 +51,51 @@
 You can **just fork or clone** this repository and use it as is.
 
 ✨ It just works. ✨
+## Role-Based Access Control
 
+The application now includes role-aware authorization with three roles:
+
+- `admin`: Full access to user management and metrics, and can create users.
+- `manager`: Can list users and view metrics, but cannot create or edit users.
+- `member`: Can only access their own profile and basic app features.
+
+Permission matrix:
+
+| Action | admin | manager | member |
+|---|---|---|---|
+| List all users | ✓ | ✓ | ✗ |
+| Create user | ✓ | ✗ | ✗ |
+| View metrics | ✓ | ✓ | ✗ |
+| Update own profile | ✓ | ✓ | ✓ |
+| Update any profile | ✓ | ✗ | ✗ |
+
+### Seed test users
+
+The first superuser is seeded from the `.env` values `FIRST_SUPERUSER` and `FIRST_SUPERUSER_PASSWORD` and now receives the `admin` role automatically.
+
+To create additional roles manually in tests or local dev, use the user creation endpoint as an admin and set `role` to `manager` or `member`.
+
+### Backend migrations
+
+A new Alembic migration has been added to create the `role` column on the `user` table. Run:
+
+```bash
+cd backend
+alembic upgrade head
+```
+
+### Run tests
+
+From the repository root, run the backend tests with:
+
+```bash
+cd backend
+pytest tests/api/routes/test_users_rbac.py
+```
+
+### Developer setup
+
+The role checks are enforced in the backend in `backend/app/api/deps.py`, and the frontend hides unauthorized navigation links in `frontend/src/components/Sidebar/AppSidebar.tsx` and shows a friendly forbidden page at `/forbidden`.
 ### How to Use a Private Repository
 
 If you want to have a private repository, GitHub won't allow you to simply fork it as it doesn't allow changing the visibility of forks.
